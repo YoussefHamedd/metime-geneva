@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: metime-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: metime
+      POSTGRES_PASSWORD: metime
+      POSTGRES_DB: metime
+    ports:
+      - '5433:5432'
+    volumes:
+      - metime-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U metime -d metime']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  metime-pgdata:

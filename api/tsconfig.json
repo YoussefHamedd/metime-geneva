@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "declaration": false,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "target": "ES2021",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strictNullChecks": false,
+    "forceConsistentCasingInFileNames": false,
+    "noImplicitAny": false
+  },
+  // `prisma/` est volontairement exclu : l'inclure décalerait la racine de
+  // compilation et produirait `dist/src/main.js` au lieu de `dist/main.js`.
+  // Le script d'amorçage est exécuté par ts-node, qui n'en dépend pas.
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
