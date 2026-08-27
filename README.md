@@ -63,12 +63,12 @@ cp .env.example .env
 Fill in `.env` — generate the secrets, don't invent them:
 
 ```bash
-openssl rand -base64 24   # POSTGRES_PASSWORD
+echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"; echo "JWT_SECRET=$(openssl rand -hex 48)"
 ```
 
-```bash
-openssl rand -base64 48   # JWT_SECRET
-```
+Hex rather than base64 on purpose: the database password is interpolated into a
+connection URL, and `+`, `/` or `=` in it break authentication in ways that look
+like a wrong password.
 
 Then bring it up:
 
